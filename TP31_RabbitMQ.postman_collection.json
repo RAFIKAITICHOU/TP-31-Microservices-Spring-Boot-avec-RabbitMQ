@@ -1,0 +1,371 @@
+{
+  "info": {
+    "name": "TP 31 - Microservices Spring Boot avec RabbitMQ",
+    "description": "Plan de test Postman complet pour le Mini-projet 1 (messagerie JSON) et le Mini-projet 2 (messagerie JSON + persistance MySQL).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Mini-projet 1 - Messagerie JSON (Port 8123 -> 8223)",
+      "item": [
+        {
+          "name": "1.1 Publier message - Oussama",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response is 'Message Published'\", function () {",
+                  "    pm.expect(pm.response.text()).to.eql(\"Message Published\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"je suis oussama de 2ite\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8123/publish",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8123",
+              "path": ["publish"]
+            }
+          }
+        },
+        {
+          "name": "1.2 Publier message - Elhadi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response is 'Message Published'\", function () {",
+                  "    pm.expect(pm.response.text()).to.eql(\"Message Published\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"je suis elhadi de 2ite\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8123/publish",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8123",
+              "path": ["publish"]
+            }
+          }
+        },
+        {
+          "name": "1.3 Publier message - Reda",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response is 'Message Published'\", function () {",
+                  "    pm.expect(pm.response.text()).to.eql(\"Message Published\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"je suis reda de 2ite\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8123/publish",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8123",
+              "path": ["publish"]
+            }
+          }
+        },
+        {
+          "name": "1.4 Publier message - Prof Lachgar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response is 'Message Published'\", function () {",
+                  "    pm.expect(pm.response.text()).to.eql(\"Message Published\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"je suis prof lachgar\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8123/publish",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8123",
+              "path": ["publish"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mini-projet 2 - Messagerie + MySQL (Port 8081 -> 8080)",
+      "item": [
+        {
+          "name": "2.1 Produire User 1 - Oussama",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"User sent confirmation\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(\"user sent: User(userId=1, userName=oussama)\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"1\",\n  \"userName\": \"oussama\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/produce",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "produce"]
+            }
+          }
+        },
+        {
+          "name": "2.2 Produire User 2 - Elhadi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"User sent confirmation\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(\"user sent: User(userId=2, userName=elhadi)\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"2\",\n  \"userName\": \"elhadi\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/produce",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "produce"]
+            }
+          }
+        },
+        {
+          "name": "2.3 Produire User 3 - Reda",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"User sent confirmation\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(\"user sent: User(userId=3, userName=reda)\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"3\",\n  \"userName\": \"reda\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/produce",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "produce"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Vérification RabbitMQ Management API",
+      "item": [
+        {
+          "name": "3.1 Vérifier binding Mini-projet 1 (2ite_micro_message_exchange)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Binding vers 2ite_micro_message_queue existe\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.some(b => b.destination === '2ite_micro_message_queue' && b.routing_key === 'message_routingKey')).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "guest", "type": "string" },
+                { "key": "password", "value": "guest", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:15672/api/exchanges/%2F/2ite_micro_message_exchange/bindings/source",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "15672",
+              "path": ["api", "exchanges", "%2F", "2ite_micro_message_exchange", "bindings", "source"]
+            }
+          }
+        },
+        {
+          "name": "3.2 Vérifier binding Mini-projet 2 (user.exchange)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Binding vers user.queue existe\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.some(b => b.destination === 'user.queue' && b.routing_key === 'user.routingkey')).to.be.true;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "basic",
+              "basic": [
+                { "key": "username", "value": "guest", "type": "string" },
+                { "key": "password", "value": "guest", "type": "string" }
+              ]
+            },
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:15672/api/exchanges/%2F/user.exchange/bindings/source",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "15672",
+              "path": ["api", "exchanges", "%2F", "user.exchange", "bindings", "source"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Maven build output
+target/
+**/target/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Logs
+*.log
